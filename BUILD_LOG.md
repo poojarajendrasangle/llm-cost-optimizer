@@ -1,8 +1,12 @@
-# Build Log
+\## Day 2 — 2026-12-16
 
-## Day 1 — 2026-12-15
-**Hours worked:** 4
-**Shipped today:** Scaffolded Next.js + TypeScript project, cost engine with lever ordering, zod schema for LLM output, 8 tests, CI workflow, pushed to GitHub.
-**Learned:** Vitest needs an alias config for the @ import path. A Git remote URL must contain the host only once.
-**Stuck on:** Real model prices are still placeholders.
-**Tomorrow:** Collect official prices and write PRICING_SOURCES.md.
+\*\*Hours worked:\*\* 5
+
+\*\*Shipped today:\*\* Verified prices for six providers from official pages and recorded sources; fixed an inverted tier filter found by a test; first draft of MODEL\_TIERS.md.
+
+\*\*Learned:\*\* Third-party price blogs disagree with each other and with official pages. Always cite the provider's own page.
+
+\*\*Stuck on:\*\* Groq no longer publishes prices and Together has no Llama models, so I used open-weight models on Together instead. DeepSeek has only two models. Benchmark sources for Mistral, DeepSeek and Together tiers.
+
+\*\*Tomorrow:\*\* Make the engine use task-based minimum tiers, add benchmark sources, start the input form.
+
