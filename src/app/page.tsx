@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { MODELS, getModel } from "@/lib/pricing";
 import { analyse, verdict } from "@/lib/engine";
 import { LineSchema, TASKS, QUALITY, type Line } from "@/lib/schema";
+import IntakeBox from "./IntakeBox";
 
 const STORAGE_KEY = "tokentrim:lines:v1";
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -64,21 +65,24 @@ export default function Home() {
     }
   }, [lines, ready]);
 
-  const update = (i: number, patch: Partial<Line>) =>
-    setLines((prev) => prev.map((l, idx) => (idx === i ? { ...l, ...patch } : l)));
-
+    const update = (i: number, patch: Partial<Line>) =>
+    setLines((prev) =>
+      prev.map((l, idx) =>
+        idx === i ? { ...l, ...patch, inferred: l.inferred.filter((f) => !(f in patch)) } : l,
+      ),
+    );
   const result = showResults ? analyse(lines) : null;
   const providers = Array.from(new Set(MODELS.map((m) => m.provider)));
 
   return (
     <main style={{ maxWidth: 860, margin: "2rem auto", padding: "0 1rem", lineHeight: 1.5 }}>
       <h1>TokenTrim</h1>
-      <p>See how much you could save on your LLM bill. Enter your workload, then press calculate.</p>
-
-      {lines.map((l, i) => (
+<p>See how much you could save on your LLM bill. Enter your workload, then press calculate.</p>
+      <IntakeBox onFilled={(filled) => { setLines(filled); setShowResults(false); }} />     
+ {lines.map((l, i) => (
         <fieldset key={i} style={{ marginBottom: "1rem", padding: "1rem" }}>
-          <legend>Workload line {i + 1}</legend>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.75rem" }}>
+         <legend>Workload line {i + 1}{l.inferred.length > 0 && <small> (AI inferred, please check: {l.inferred.join(", ")})</small>}</legend> 
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.75rem" }}>
             <label htmlFor={`model-${i}`}>
               Current model
               <select id={`model-${i}`} value={l.modelId} onChange={(e) => update(i, { modelId: e.target.value })}>
