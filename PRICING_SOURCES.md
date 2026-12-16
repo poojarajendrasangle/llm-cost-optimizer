@@ -1,4 +1,4 @@
-\# Pricing Sources
+# Pricing Sources
 
 
 
@@ -6,7 +6,7 @@ All prices are USD per 1M tokens, Standard tier, taken from each provider's offi
 
 
 
-\## Anthropic
+## Anthropic
 
 Source: https://platform.claude.com/docs/en/about-claude/pricing
 
@@ -22,7 +22,7 @@ Source: https://platform.claude.com/docs/en/about-claude/pricing
 
 
 
-\## OpenAI
+## OpenAI
 
 Source: https://developers.openai.com/api/docs/pricing (Standard tier, short context up to 272k input tokens)
 
@@ -40,7 +40,7 @@ Source: https://developers.openai.com/api/docs/pricing (Standard tier, short con
 
 
 
-\## Google
+## Google
 
 Source: https://ai.google.dev/gemini-api/docs/pricing (Standard paid tier)
 
@@ -58,9 +58,25 @@ Source: https://ai.google.dev/gemini-api/docs/pricing (Standard paid tier)
 
 
 
-\## Still to add
+## Still to add
 
-\- Mistral
+\## Mistral
+
+Source: https://docs.mistral.ai/inference/pricing (Standard tier; page copy dated 2026-12-15)
+
+\- Mistral Large 4: input $0.70 / output $2.10 per 1M tokens, checked 2026-12-16
+
+\- Mistral Small 4: input $0.15 / output $0.60 per 1M tokens, checked 2026-12-16
+
+\- Ministral 3 (3B): input $0.10 / output $0.10 per 1M tokens, checked 2026-12-16
+
+\- Cached input: Large 4 $0.07 per 1M tokens. Small 4 and Ministral 3 have no cached-input price, so no caching saving is modelled.
+
+\- Batch: 50% off per Mistral's pricing page. Confirm on the Batch tab before submission.
+
+
+
+\## Still to add
 
 \- DeepSeek
 

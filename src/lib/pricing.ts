@@ -5,10 +5,24 @@ export interface Model {
   input: number; output: number; cacheRead: number; batchDiscount: number; // 0.5 = 50% off
 }
 export const MODELS: Model[] = [
+  // Anthropic: https://platform.claude.com/docs/en/about-claude/pricing (checked 2026-12-16)
   { id: "anthropic-fable-5-2", provider: "Anthropic", name: "Claude Fable 5.2", tier: 1, input: 8, output: 40, cacheRead: 0.2, batchDiscount: 0.5 },
   { id: "anthropic-sonnet-5-5", provider: "Anthropic", name: "Claude Sonnet 5.5", tier: 2, input: 2, output: 10, cacheRead: 0.1, batchDiscount: 0.5 },
   // Haiku 5.5 prices are for prompts up to 100k tokens
   { id: "anthropic-haiku-5-5", provider: "Anthropic", name: "Claude Haiku 5.5", tier: 3, input: 0.1, output: 0.5, cacheRead: 0.01, batchDiscount: 0.5 },
-  // TODO: OpenAI, Google, Mistral, DeepSeek, Llama (Groq/Together)
+  // OpenAI: https://developers.openai.com/api/docs/pricing (Standard, short context, checked 2026-12-16)
+  { id: "openai-gpt-6-3-astra", provider: "OpenAI", name: "GPT-6.3 Astra", tier: 1, input: 8, output: 40, cacheRead: 0.4, batchDiscount: 0.5 },
+  { id: "openai-gpt-6-2-sol", provider: "OpenAI", name: "GPT-6.2 Sol", tier: 2, input: 2, output: 10, cacheRead: 0.1, batchDiscount: 0.5 },
+  { id: "openai-gpt-6-luna", provider: "OpenAI", name: "GPT-6 Luna", tier: 3, input: 0.1, output: 0.5, cacheRead: 0.01, batchDiscount: 0.5 },
+  // Google: https://ai.google.dev/gemini-api/docs/pricing (Standard paid tier, checked 2026-12-16)
+  { id: "google-gemini-4-carbon", provider: "Google", name: "Gemini 4 Carbon", tier: 1, input: 4, output: 20, cacheRead: 0.2, batchDiscount: 0.5 },
+  { id: "google-gemini-4-hydrogen", provider: "Google", name: "Gemini 4 Hydrogen", tier: 2, input: 1.5, output: 7.5, cacheRead: 0.075, batchDiscount: 0.5 },
+  { id: "google-gemini-3-5-flash-lite", provider: "Google", name: "Gemini 3.5 Flash-Lite", tier: 3, input: 0.3, output: 2.5, cacheRead: 0.03, batchDiscount: 0.5 },
+  // Mistral: https://docs.mistral.ai/inference/pricing (Standard, checked 2026-12-16)
+  // Small 4 and Ministral 3 have no cached-input price, so cacheRead equals input (no cache saving).
+  { id: "mistral-large-4", provider: "Mistral", name: "Mistral Large 4", tier: 1, input: 0.7, output: 2.1, cacheRead: 0.07, batchDiscount: 0.5 },
+  { id: "mistral-small-4", provider: "Mistral", name: "Mistral Small 4", tier: 2, input: 0.15, output: 0.6, cacheRead: 0.15, batchDiscount: 0.5 },
+  { id: "mistral-ministral-3-3b", provider: "Mistral", name: "Ministral 3 (3B)", tier: 3, input: 0.1, output: 0.1, cacheRead: 0.1, batchDiscount: 0.5 },
+  // TODO: DeepSeek, Llama (Groq/Together)
 ];
 export const getModel = (id: string) => MODELS.find((m) => m.id === id);
