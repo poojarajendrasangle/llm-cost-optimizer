@@ -126,3 +126,36 @@ export function analyse(lines: Line[]) {
 
 export const verdict = (monthly: number) =>
   monthly > 1000 ? "contact-meterline" : monthly < 50 ? "already-efficient" : "standard";
+
+export interface Option {
+  modelId: string;
+  name: string;
+  provider: string;
+  tier: Tier;
+  monthly: number;
+  tradeoff: string;
+  isCurrent: boolean;
+}
+
+const TRADEOFF: Record<Tier, string> = {
+  1: "Frontier quality. Highest price tier.",
+  2: "Strong for most work. May miss on your hardest cases.",
+  3: "Cheapest. Test it on your hardest examples first.",
+};
+
+/** The three cheapest sourced models that meet the quality need, priced with caching and batch applied. */
+export function topOptions(l: Line): Option[] {
+  const need = requiredTier(l);
+  return MODELS.filter((m) => recommendable(m) && m.tier <= need)
+    .map((m) => ({
+      modelId: m.id,
+      name: m.name,
+      provider: m.provider,
+      tier: m.tier,
+      monthly: monthlyCost(l, { model: m, cache: true, batch: true }),
+      tradeoff: TRADEOFF[m.tier],
+      isCurrent: m.id === l.modelId,
+    }))
+    .sort((a, b) => a.monthly - b.monthly)
+    .slice(0, 3);
+}

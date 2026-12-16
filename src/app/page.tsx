@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MODELS, getModel } from "@/lib/pricing";
-import { analyse, verdict } from "@/lib/engine";
+import { MODELS } from "@/lib/pricing";
 import { LineSchema, TASKS, QUALITY, type Line } from "@/lib/schema";
 import IntakeBox from "./IntakeBox";
+import Results from "./Results";
 
 const STORAGE_KEY = "tokentrim:lines:v1";
-const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
 const newLine = (): Line => ({
   modelId: "openai-gpt-6-3-astra",
@@ -65,24 +64,28 @@ export default function Home() {
     }
   }, [lines, ready]);
 
-    const update = (i: number, patch: Partial<Line>) =>
+  const update = (i: number, patch: Partial<Line>) =>
     setLines((prev) =>
       prev.map((l, idx) =>
         idx === i ? { ...l, ...patch, inferred: l.inferred.filter((f) => !(f in patch)) } : l,
       ),
     );
-  const result = showResults ? analyse(lines) : null;
+
   const providers = Array.from(new Set(MODELS.map((m) => m.provider)));
 
   return (
     <main style={{ maxWidth: 860, margin: "2rem auto", padding: "0 1rem", lineHeight: 1.5 }}>
       <h1>TokenTrim</h1>
-<p>See how much you could save on your LLM bill. Enter your workload, then press calculate.</p>
-      <IntakeBox onFilled={(filled) => { setLines(filled); setShowResults(false); }} />     
- {lines.map((l, i) => (
+      <p>See how much you could save on your LLM bill. Enter your workload, then press calculate.</p>
+      <IntakeBox onFilled={(filled) => { setLines(filled); setShowResults(false); }} />
+
+      {lines.map((l, i) => (
         <fieldset key={i} style={{ marginBottom: "1rem", padding: "1rem" }}>
-         <legend>Workload line {i + 1}{l.inferred.length > 0 && <small> (AI inferred, please check: {l.inferred.join(", ")})</small>}</legend> 
-<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.75rem" }}>
+          <legend>
+            Workload line {i + 1}
+            {l.inferred.length > 0 && <small> (AI inferred, please check: {l.inferred.join(", ")})</small>}
+          </legend>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.75rem" }}>
             <label htmlFor={`model-${i}`}>
               Current model
               <select id={`model-${i}`} value={l.modelId} onChange={(e) => update(i, { modelId: e.target.value })}>
@@ -143,48 +146,7 @@ export default function Home() {
         <button type="button" onClick={() => setShowResults(true)}>Calculate my savings</button>
       </div>
 
-      {result && (
-        <section aria-live="polite" style={{ marginTop: "2rem" }}>
-          <h2>Your results</h2>
-          <p style={{ fontSize: "1.1rem" }}>
-            Spend today: <strong>{usd.format(result.current)}/month</strong> · Optimised: <strong>{usd.format(result.optimised)}/month</strong> ·
-            Annual savings: <strong>{usd.format(result.annualSavings)}</strong>
-          </p>
-
-          {verdict(result.monthlySavings) === "contact-meterline" && (
-            <p><strong>That is a lot of savings on the table.</strong> Meterline can help you capture more of it with committed capacity.</p>
-          )}
-          {verdict(result.monthlySavings) === "already-efficient" && (
-            <p>Your setup is already efficient, with under $50/month to save. We would rather say so than invent savings.</p>
-          )}
-
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
-            <thead>
-              <tr><th align="left">Line</th><th align="left">Today</th><th align="left">Recommended</th><th align="right">Saves / month</th></tr>
-            </thead>
-            <tbody>
-              {result.results.map((r, i) => {
-                const rec = getModel(r.recommendedModelId);
-                const cur = getModel(lines[i].modelId);
-                const same = rec?.id === cur?.id;
-                return (
-                  <tr key={i}>
-                    <td>{i + 1}</td>
-                    <td>{cur?.name} ({usd.format(r.current)})</td>
-                    <td>{same ? "Keep current model" : rec?.name}{" "}
-                      <small>
-                        {same ? "(already the cheapest sourced option that meets your quality need)" : `(downgrade ${usd.format(r.levers.downgrade)}, routing ${usd.format(r.levers.routing)}, caching ${usd.format(r.levers.caching)}, batch ${usd.format(r.levers.batch)}, committed ${usd.format(r.levers.committed)})`}
-                      </small>
-                    </td>
-                    <td align="right">{usd.format(r.current - r.optimised)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-          <p><small>Assumes Meterline committed capacity takes a flat 20% off list price, and a routing split per task type. Prices are list prices from each provider&rsquo;s pricing page.</small></p>
-        </section>
-      )}
+      {showResults && <Results lines={lines} />}
     </main>
   );
 }
