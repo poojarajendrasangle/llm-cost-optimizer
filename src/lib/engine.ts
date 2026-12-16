@@ -24,7 +24,8 @@ export function monthlyCost(l: Line, o: Levers): number {
 export function requiredTier(l: Line): Tier { return l.quality === "frontier" ? 1 : l.quality === "good_enough" ? 2 : 3; }
 export function candidates(l: Line): Model[] {
   const need = requiredTier(l);
-  return MODELS.filter((m) => m.tier >= need || m.tier === need).filter((m) => m.tier >= need)
+  // tier 1 = frontier, 3 = small. A model qualifies if it is at least as strong as required.
+  return MODELS.filter((m) => m.tier <= need)
     .sort((a, b) => perRequest(a, l, false, false) - perRequest(b, l, false, false));
 }
 export interface LineResult {
