@@ -27,6 +27,10 @@ export const MODELS: Model[] = [
   // Only two current models; no batch discount is listed. Pro is tier 2 until a benchmark supports tier 1.
   { id: "deepseek-v4-pro", provider: "DeepSeek", name: "DeepSeek V4 Pro", tier: 2, input: 1.32, output: 3.96, cacheRead: 0.044, batchDiscount: 0 },
   { id: "deepseek-flash", provider: "DeepSeek", name: "DeepSeek V4.1 Flash", tier: 3, input: 0.3, output: 1.2, cacheRead: 0.006, batchDiscount: 0 },
-  // TODO: Llama (Groq/Together)
+  // Open-weight models on Together AI: https://docs.together.ai/docs/serverless/models.md (standard rates, checked 2026-12-16)
+  // No batch discount is listed for these models. Qwen3.5 9B has no cached price, so cacheRead equals input.
+  { id: "together-muse-spark-open", provider: "Together AI (open-weight)", name: "Meta Muse Spark Open 816B", tier: 2, input: 1.25, output: 4.25, cacheRead: 0.15, batchDiscount: 0 },
+  { id: "together-glm-5-3-flash", provider: "Together AI (open-weight)", name: "Z.ai GLM-5.3 Flash", tier: 3, input: 0.15, output: 0.5, cacheRead: 0.03, batchDiscount: 0 },
+  { id: "together-qwen3-5-9b", provider: "Together AI (open-weight)", name: "Qwen3.5 9B", tier: 3, input: 0.17, output: 0.25, cacheRead: 0.17, batchDiscount: 0 },
 ];
 export const getModel = (id: string) => MODELS.find((m) => m.id === id);
