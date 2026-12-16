@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { analyseLine, monthlyCost } from "@/lib/engine";
 import { getModel } from "@/lib/pricing";
 import type { Line } from "@/lib/schema";
-const line: Line = { modelId: "openai-flagship", requestsPerMonth: 100000, inputTokens: 2000, outputTokens: 300,
+const line: Line = { modelId: "anthropic-fable-5-2", requestsPerMonth: 100000, inputTokens: 2000, outputTokens: 300,
   task: "chat", quality: "good_enough", cachedShare: 0.6, batchShare: 0.3, inferred: [] };
 // NOTE: fill real prices in pricing.ts first; with 0 placeholders these checks are vacuous.
 describe("cost engine", () => {
