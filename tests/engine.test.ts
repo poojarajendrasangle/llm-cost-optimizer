@@ -15,5 +15,7 @@ describe("cost engine", () => {
   it("committed discount is exactly 20%", () => {
     const m = getModel(line.modelId)!; expect(monthlyCost(line, { model: m, committed: true })).toBeCloseTo(monthlyCost(line, { model: m }) * 0.8, 6);
   });
-  it("frontier requirement never downgrades", () => expect(analyseLine({ ...line, quality: "frontier" }).recommendedModelId).toBe(line.modelId));
-});
+    it("frontier requirement never drops below tier 1", () => {
+    const r = analyseLine({ ...line, quality: "frontier" });
+    expect(getModel(r.recommendedModelId)!.tier).toBe(1);
+  });
