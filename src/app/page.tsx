@@ -5,6 +5,7 @@ import { MODELS } from "@/lib/pricing";
 import { LineSchema, TASKS, QUALITY, type Line } from "@/lib/schema";
 import IntakeBox from "./IntakeBox";
 import Results from "./Results";
+import ShareBox from "./ShareBox";
 
 const STORAGE_KEY = "tokentrim:lines:v1";
 
@@ -146,7 +147,12 @@ export default function Home() {
         <button type="button" onClick={() => setShowResults(true)}>Calculate my savings</button>
       </div>
 
-      {showResults && <Results lines={lines} />}
+      {showResults && (
+        <>
+          <Results lines={lines} />
+          <ShareBox lines={lines} />
+        </>
+      )}
     </main>
   );
 }
