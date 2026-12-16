@@ -23,6 +23,10 @@ export const MODELS: Model[] = [
   { id: "mistral-large-4", provider: "Mistral", name: "Mistral Large 4", tier: 1, input: 0.7, output: 2.1, cacheRead: 0.07, batchDiscount: 0.5 },
   { id: "mistral-small-4", provider: "Mistral", name: "Mistral Small 4", tier: 2, input: 0.15, output: 0.6, cacheRead: 0.15, batchDiscount: 0.5 },
   { id: "mistral-ministral-3-3b", provider: "Mistral", name: "Ministral 3 (3B)", tier: 3, input: 0.1, output: 0.1, cacheRead: 0.1, batchDiscount: 0.5 },
-  // TODO: DeepSeek, Llama (Groq/Together)
+  // DeepSeek: https://api-docs.deepseek.com/quick_start/pricing/ (PEAK rates, checked 2026-12-16)
+  // Only two current models; no batch discount is listed. Pro is tier 2 until a benchmark supports tier 1.
+  { id: "deepseek-v4-pro", provider: "DeepSeek", name: "DeepSeek V4 Pro", tier: 2, input: 1.32, output: 3.96, cacheRead: 0.044, batchDiscount: 0 },
+  { id: "deepseek-flash", provider: "DeepSeek", name: "DeepSeek V4.1 Flash", tier: 3, input: 0.3, output: 1.2, cacheRead: 0.006, batchDiscount: 0 },
+  // TODO: Llama (Groq/Together)
 ];
 export const getModel = (id: string) => MODELS.find((m) => m.id === id);
