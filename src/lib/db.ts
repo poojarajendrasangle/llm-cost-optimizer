@@ -15,11 +15,15 @@ export interface StoredReport {
 function cfg() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  return url && key ? { url: url.replace(/\/$/, ""), key } : null;
+  if (!url || !key) {
+    console.error("[db] SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY is missing. Check .env.local and restart the server.");
+    return null;
+  }
+  return { url: url.replace(/\/$/, ""), key };
 }
+
 const headers = (key: string) => ({
   apikey: key,
-  Authorization: `Bearer ${key}`,
   "content-type": "application/json",
 });
 
@@ -34,8 +38,12 @@ export async function saveReport(r: StoredReport): Promise<boolean> {
       body: JSON.stringify(r),
       cache: "no-store",
     });
+    if (!res.ok) {
+      console.error(`[db] saveReport failed: HTTP ${res.status}`, (await res.text()).slice(0, 300));
+    }
     return res.ok;
-  } catch {
+  } catch (e) {
+    console.error("[db] saveReport could not reach Supabase:", e instanceof Error ? e.message : e);
     return false;
   }
 }
@@ -48,13 +56,17 @@ export async function getReport(id: string): Promise<StoredReport | null> {
       `${c.url}/rest/v1/reports?id=eq.${encodeURIComponent(id)}&select=id,lines,summary&limit=1`,
       { headers: headers(c.key), cache: "no-store" },
     );
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.error(`[db] getReport failed: HTTP ${res.status}`);
+      return null;
+    }
     const rows = (await res.json()) as StoredReport[];
     const row = rows[0];
     if (!row) return null;
     const lines = LineSchema.array().min(1).max(10).safeParse(row.lines);
     return lines.success ? { id: row.id, lines: lines.data, summary: row.summary } : null;
-  } catch {
+  } catch (e) {
+    console.error("[db] getReport could not reach Supabase:", e instanceof Error ? e.message : e);
     return null;
   }
 }
