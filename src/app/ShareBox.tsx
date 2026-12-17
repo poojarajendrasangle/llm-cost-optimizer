@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Line } from "@/lib/schema";
+import LeadBox from "./LeadBox";
 
 export default function ShareBox({ lines }: { lines: Line[] }) {
   const [url, setUrl] = useState<string | null>(null);
@@ -41,18 +42,21 @@ export default function ShareBox({ lines }: { lines: Line[] }) {
   }
 
   return (
-    <section aria-labelledby="share-heading" style={{ margin: "1.5rem 0", padding: "1rem", border: "1px solid #ccc" }}>
-      <h3 id="share-heading" style={{ marginTop: 0 }}>Share this report</h3>
-      <p>Anyone with the link sees your models, volumes and savings. No email or company name is included.</p>
-      {!url ? (
-        <button type="button" onClick={create} disabled={busy}>{busy ? "Creating..." : "Create shareable link"}</button>
-      ) : (
-        <p>
-          <a href={url}>{url}</a>{" "}
-          <button type="button" onClick={copy}>Copy link</button>
-        </p>
-      )}
-      <p role="status">{msg}</p>
-    </section>
+    <>
+      <section aria-labelledby="share-heading" style={{ margin: "1.5rem 0", padding: "1rem", border: "1px solid #ccc" }}>
+        <h3 id="share-heading" style={{ marginTop: 0 }}>Share this report</h3>
+        <p>Anyone with the link sees your models, volumes and savings. No email or company name is included.</p>
+        {!url ? (
+          <button type="button" onClick={create} disabled={busy}>{busy ? "Creating..." : "Create shareable link"}</button>
+        ) : (
+          <p>
+            <a href={url}>{url}</a>{" "}
+            <button type="button" onClick={copy}>Copy link</button>
+          </p>
+        )}
+        <p role="status">{msg}</p>
+      </section>
+      <LeadBox lines={lines} />
+    </>
   );
 }
