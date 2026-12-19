@@ -5,6 +5,8 @@ export async function saveLead(l: {
   company?: string;
   role?: string;
   spendBand?: string;
+  callRequested?: boolean;
+  priceAlert?: boolean;
 }): Promise<boolean> {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -22,6 +24,8 @@ export async function saveLead(l: {
         company: l.company ?? null,
         role: l.role ?? null,
         spend_band: l.spendBand ?? null,
+        call_requested: l.callRequested ?? false,
+        price_alert: l.priceAlert ?? false,
       }),
       cache: "no-store",
     });

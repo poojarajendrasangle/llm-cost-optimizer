@@ -28,7 +28,7 @@ export default async function SharedReport({ params }: { params: { id: string } 
     <main style={{ maxWidth: 860, margin: "2rem auto", padding: "0 1rem", lineHeight: 1.5 }}>
       <h1>TokenTrim</h1>
       <p>A shared LLM cost report. Contact details are never shown on shared pages.</p>
-      <Results lines={r.lines} />
+      <Results lines={r.lines} shared />
       <p style={{ marginTop: "2rem" }}>
         <Link href="/">Calculate your own savings, free</Link>
       </p>

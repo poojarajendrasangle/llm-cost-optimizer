@@ -8,7 +8,7 @@ const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD",
 const QUALITY_LABEL = { frontier: "must stay frontier", good_enough: "good enough", cheapest: "cheapest that works" } as const;
 const TIER_LABEL = { 1: "Frontier", 2: "Mid", 3: "Small" } as const;
 
-export default function Results({ lines }: { lines: Line[] }) {
+export default function Results({ lines, shared = false }: { lines: Line[]; shared?: boolean }) {
   const r = analyse(lines);
   const sum = (k: "downgrade" | "routing" | "caching" | "batch" | "committed") =>
     r.results.reduce((a, x) => a + x.levers[k], 0);
@@ -21,12 +21,12 @@ export default function Results({ lines }: { lines: Line[] }) {
   ];
   const max = Math.max(...bars.map((b) => b[1]), 1);
   const v = verdict(r.monthlySavings);
-
   const big = { fontSize: "2rem", fontWeight: 700, margin: 0 } as const;
+  const btn = { display: "inline-block", padding: "0.6rem 1rem", background: "#1d4ed8", color: "#ffffff", textDecoration: "none", fontWeight: 600 } as const;
 
   return (
     <section aria-live="polite" style={{ marginTop: "2rem" }}>
-      <h2>Your results</h2>
+      <h2>{shared ? "Shared results" : "Your results"}</h2>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem" }}>
         <div><p style={big}>{usd.format(r.current)}</p><p>spent per month today</p></div>
@@ -35,13 +35,22 @@ export default function Results({ lines }: { lines: Line[] }) {
       </div>
 
       {v === "contact-meterline" && (
-        <p style={{ padding: "1rem", border: "2px solid currentColor" }}>
-          <strong>That is a lot of savings on the table.</strong> Meterline sells committed capacity at a discount and routes each request to the cheapest model that can handle it. Talk to us to capture more of it.
-        </p>
+        <div style={{ padding: "1rem", border: "2px solid currentColor" }}>
+          <p style={{ marginTop: 0 }}>
+            <strong>That is a lot of savings on the table.</strong> Meterline sells committed capacity at a discount and routes each request to the cheapest model that can handle it.
+          </p>
+          {shared ? (
+            <a href="/" style={btn}>Calculate your own savings</a>
+          ) : (
+            <a href="#save-report" style={btn}>Talk to Meterline about these savings</a>
+          )}
+          {!shared && <p><small>The button takes you to the save form. Tick the call box there.</small></p>}
+        </div>
       )}
       {v === "already-efficient" && (
         <p style={{ padding: "1rem", border: "1px solid currentColor" }}>
           Your setup is already efficient, with under $50 a month to save. We would rather say so than invent savings.
+          {!shared && <> Save your report below and tick &ldquo;Tell me when prices drop for my stack&rdquo;.</>}
         </p>
       )}
 

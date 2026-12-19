@@ -16,6 +16,8 @@ export default function LeadBox({ lines }: { lines: Line[] }) {
   const [company, setCompany] = useState("");
   const [role, setRole] = useState("");
   const [band, setBand] = useState("");
+  const [call, setCall] = useState(false);
+  const [alert, setAlert] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [link, setLink] = useState<string | null>(null);
@@ -43,6 +45,8 @@ export default function LeadBox({ lines }: { lines: Line[] }) {
           company: company || undefined,
           role: role || undefined,
           spendBand: band || undefined,
+          callRequested: call,
+          priceAlert: alert,
         }),
       });
       const d = (await res.json()) as { ok?: boolean; emailed?: boolean; message?: string };
@@ -50,8 +54,7 @@ export default function LeadBox({ lines }: { lines: Line[] }) {
         setMsg(d.message ?? "Something went wrong. Please try again.");
         return;
       }
-      const url = `${window.location.origin}/r/${r.id}`;
-      setLink(url);
+      setLink(`${window.location.origin}/r/${r.id}`);
       setMsg(d.emailed ? "Saved. We have emailed you the link." : "Saved. We could not send the email right now, so here is your link:");
     } catch {
       setMsg("Something went wrong. Please try again.");
@@ -61,9 +64,9 @@ export default function LeadBox({ lines }: { lines: Line[] }) {
   }
 
   return (
-    <section aria-labelledby="lead-heading" style={{ margin: "1.5rem 0", padding: "1rem", border: "1px solid #ccc" }}>
+    <section id="save-report" aria-labelledby="lead-heading" style={{ margin: "1.5rem 0", padding: "1rem", border: "1px solid #ccc" }}>
       <h3 id="lead-heading" style={{ marginTop: 0 }}>Save this report</h3>
-      <p>Enter your email and we will send you the link. Only your email, company, role and spend band are stored with it. They are never shown on shared pages.</p>
+      <p>Enter your email and we will send you the link. Your email, company, role and spend band are stored with it and never shown on shared pages.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.75rem" }}>
         <label htmlFor="lead-email">
           Email (required)
@@ -84,6 +87,15 @@ export default function LeadBox({ lines }: { lines: Line[] }) {
           </select>
         </label>
       </div>
+      <p>
+        <label htmlFor="lead-call">
+          <input id="lead-call" type="checkbox" checked={call} onChange={(e) => setCall(e.target.checked)} /> I would like a call with Meterline about capturing these savings
+        </label>
+        <br />
+        <label htmlFor="lead-alert">
+          <input id="lead-alert" type="checkbox" checked={alert} onChange={(e) => setAlert(e.target.checked)} /> Tell me when prices drop for my stack
+        </label>
+      </p>
       <p>
         <button type="button" onClick={submit} disabled={busy || !email.trim()}>{busy ? "Saving..." : "Email me this report"}</button>
       </p>
