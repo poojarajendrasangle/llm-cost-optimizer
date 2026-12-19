@@ -11,3 +11,11 @@
 **Learned:** Tables made in the Supabase SQL editor need explicit grants for the server role. A key shown in a screenshot must be rotated. A key copied to the clipboard can be overwritten by copying a command.
 **Stuck on:** Hours lost to environment setup, an inner/outer folder mix-up, and a placeholder key left in .env.local.
 **Tomorrow:** Lead capture and report email, then design pass, deploy and Lighthouse.
+
+
+## Day 5 — 2026-12-19
+**Hours worked:** 4
+**Shipped today:** Ran Lighthouse on the live site (mobile Performance 99); confirmed lead capture end to end with a delivered Resend email; removed a duplicate Vercel project.
+**Learned:** A plain server-rendered page scores very high on Lighthouse out of the box.
+**Stuck on:** Customer conversations still need scheduling.
+**Tomorrow:** README, business documents, design pass.
